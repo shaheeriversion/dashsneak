@@ -1,0 +1,82 @@
+<?php
+
+/**
+ * The plugin bootstrap file
+ *
+ * This file is read by WordPress to generate the plugin information in the plugin
+ * admin area. This file also includes all of the dependencies used by the plugin,
+ * registers the activation and deactivation functions, and defines a function
+ * that starts the plugin.
+ *
+ * @link              https://infospyder.com
+ * @since             1.0.0
+ * @package           Dashsneak
+ *
+ * @wordpress-plugin
+ * Plugin Name:       DashSneak
+ * Plugin URI:        https://infospyder.com
+ * Description:       User Friendly Dashboard for GA4
+ * Version:           1.0.0
+ * Author:            infoSpyder
+ * Author URI:        https://infospyder.com/
+ * License:           GPL-2.0+
+ * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * Text Domain:       dashsneak
+ * Domain Path:       /languages
+ */
+
+// If this file is called directly, abort.
+if ( ! defined( 'WPINC' ) ) {
+	die;
+}
+
+/**
+ * Currently plugin version.
+ * Start at version 1.0.0 and use SemVer - https://semver.org
+ * Rename this for your plugin and update it as you release new versions.
+ */
+define( 'DASHSNEAK_VERSION', '1.0.0' );
+
+/**
+ * The code that runs during plugin activation.
+ * This action is documented in includes/class-dashsneak-activator.php
+ */
+function activate_dashsneak() {
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-dashsneak-activator.php';
+	Dashsneak_Activator::activate();
+}
+
+/**
+ * The code that runs during plugin deactivation.
+ * This action is documented in includes/class-dashsneak-deactivator.php
+ */
+function deactivate_dashsneak() {
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-dashsneak-deactivator.php';
+	Dashsneak_Deactivator::deactivate();
+}
+
+register_activation_hook( __FILE__, 'activate_dashsneak' );
+register_deactivation_hook( __FILE__, 'deactivate_dashsneak' );
+
+/**
+ * The core plugin class that is used to define internationalization,
+ * admin-specific hooks, and public-facing site hooks.
+ */
+require plugin_dir_path( __FILE__ ) . 'includes/class-dashsneak.php';
+
+/**
+ * Begins execution of the plugin.
+ *
+ * Since everything within the plugin is registered via hooks,
+ * then kicking off the plugin from this point in the file does
+ * not affect the page life cycle.
+ *
+ * @since    1.0.0
+ */
+function run_dashsneak() {
+
+	$plugin = new Dashsneak();
+	$plugin->run();
+
+}
+run_dashsneak();

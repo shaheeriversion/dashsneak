@@ -41,7 +41,7 @@ define( 'DASHSNEAK_VERSION', '1.0.0' );
  * The code that runs during plugin activation.
  * This action is documented in includes/class-dashsneak-activator.php
  */
-function activate_dashsneak() {
+function dashsneak_activate() {
 	require_once plugin_dir_path( __FILE__ ) . 'includes/class-dashsneak-activator.php';
 	Dashsneak_Activator::activate();
 }
@@ -50,13 +50,13 @@ function activate_dashsneak() {
  * The code that runs during plugin deactivation.
  * This action is documented in includes/class-dashsneak-deactivator.php
  */
-function deactivate_dashsneak() {
+function dashsneak_deactivate() {
 	require_once plugin_dir_path( __FILE__ ) . 'includes/class-dashsneak-deactivator.php';
 	Dashsneak_Deactivator::deactivate();
 }
 
-register_activation_hook( __FILE__, 'activate_dashsneak' );
-register_deactivation_hook( __FILE__, 'deactivate_dashsneak' );
+register_activation_hook( __FILE__, 'dashsneak_activate' );
+register_deactivation_hook( __FILE__, 'dashsneak_deactivate' );
 
 /**
  * The core plugin class that is used to define internationalization,
@@ -73,10 +73,10 @@ require plugin_dir_path( __FILE__ ) . 'includes/class-dashsneak.php';
  *
  * @since    1.0.0
  */
-function run_dashsneak() {
+function dashsneak_run() {
 
 	$plugin = new Dashsneak();
 	$plugin->run();
 
 }
-run_dashsneak();
+dashsneak_run();

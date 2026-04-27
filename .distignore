@@ -1,0 +1,22 @@
+# Files and directories excluded from the WordPress.org SVN deploy package.
+# Hidden files / dev tooling
+.git
+.gitignore
+.distignore
+.kiro
+.phpunit.result.cache
+.env
+.env.*
+
+# Dev dependencies
+node_modules
+vendor
+
+# Build / test tooling
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpunit.xml
+jest.config.js
+tests

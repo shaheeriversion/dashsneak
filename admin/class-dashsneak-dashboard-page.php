@@ -60,21 +60,12 @@ class Dashsneak_Dashboard_Page {
 			return;
 		}
 
-		// SortableJS from CDN.
+		// SortableJS (bundled locally).
 		wp_enqueue_script(
 			'sortablejs',
-			'https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js',
+			plugin_dir_url( __FILE__ ) . 'js/vendor/sortable.min.js',
 			array(),
 			'1.15.0',
-			true
-		);
-
-		// Chart.js from CDN.
-		wp_enqueue_script(
-			'chartjs',
-			'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js',
-			array(),
-			'4.4.0',
 			true
 		);
 
@@ -91,7 +82,7 @@ class Dashsneak_Dashboard_Page {
 		wp_enqueue_script(
 			'dashsneak-dashboard',
 			plugin_dir_url( __FILE__ ) . 'js/dashsneak-dashboard.js',
-			array( 'sortablejs', 'chartjs' ),
+			array( 'sortablejs' ),
 			'1.0.0',
 			true
 		);
@@ -110,8 +101,8 @@ class Dashsneak_Dashboard_Page {
 			'nonce'            => wp_create_nonce( 'wp_rest' ),
 			'layout'           => $layout,
 			'visibility'       => $visibility,
-			'defaultStartDate' => date( 'Y-m-d', strtotime( '-30 days' ) ),
-			'defaultEndDate'   => date( 'Y-m-d' ),
+			'defaultStartDate' => gmdate( 'Y-m-d', strtotime( '-30 days' ) ),
+			'defaultEndDate'   => gmdate( 'Y-m-d' ),
 			'widgetLabels'     => array(
 				'top-pages'          => __( 'Top pages/screens', 'dashsneak' ),
 				'first-user-source'  => __( 'Active users by First user source / medium', 'dashsneak' ),

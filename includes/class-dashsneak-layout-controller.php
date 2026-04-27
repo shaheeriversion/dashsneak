@@ -31,29 +31,11 @@ class Dashsneak_Layout_Controller {
 	 * @var array
 	 */
 	const KNOWN_WIDGET_IDS = array(
-		'realtime',
-		'page-search',
-		'file-downloads',
-		'country',
-		'landing-webinars',
-		'landing-publications',
-		'landing-blogs',
-		'landing-ta-guide',
-		'landing-inclusion-resources',
-		'landing-perception-study',
-		'landing-press-releases',
-		'assets-webinar-replays',
-		'assets-publications',
-		'assets-blogs',
-		'assets-ta-guide',
-		'assets-inclusion-resources',
-		'assets-perception-study',
-		'assets-press-releases',
-		'highlights-top-publications',
-		'highlights-top-blogs',
-		'highlights-top-press-releases',
-		'highlights-traffic-sources',
-		'strategic-insight-summary',
+		'top-pages',
+		'first-user-source',
+		'traffic-sources',
+		'new-vs-returning',
+		'blog-pages',
 	);
 
 	/**

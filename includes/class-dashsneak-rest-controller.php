@@ -1104,15 +1104,6 @@ class Dashsneak_REST_Controller {
 	}
 
 	/**
-	 * Handle POST /layout request.
-	 *
-	 * Delegates to Dashsneak_Layout_Controller to persist the widget
-	 * layout order and optional visibility map for the current user.
-	 *
-	 * @param WP_REST_Request $request The request object.
-	 * @return WP_REST_Response|WP_Error
-	 */
-	/**
 	 * Handle GET /top-pages request.
 	 * Returns top pages with views, active users, event count, and bounce rate.
 	 */
@@ -1381,6 +1372,7 @@ class Dashsneak_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function save_layout( $request ) {
+		$layout = $request->get_param( 'layout' );
 
 		if ( ! is_array( $layout ) ) {
 			return new WP_Error(

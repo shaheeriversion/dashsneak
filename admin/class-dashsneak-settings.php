@@ -33,21 +33,22 @@ class Dashsneak_Settings {
 	 */
 	public function handle_form_submission() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'dashsneak' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'dashsneak' ) );
 		}
 
-		if (
-			! isset( $_POST['dashsneak_settings_nonce'] ) ||
-			! wp_verify_nonce( $_POST['dashsneak_settings_nonce'], 'dashsneak_save_settings' )
-		) {
-			wp_die( __( 'Security check failed. Please refresh the page and try again.', 'dashsneak' ) );
+		$nonce = isset( $_POST['dashsneak_settings_nonce'] )
+			? sanitize_text_field( wp_unslash( $_POST['dashsneak_settings_nonce'] ) )
+			: '';
+
+		if ( ! wp_verify_nonce( $nonce, 'dashsneak_save_settings' ) ) {
+			wp_die( esc_html__( 'Security check failed. Please refresh the page and try again.', 'dashsneak' ) );
 		}
 
 		$errors = array();
 
 		// Validate and save service account JSON.
 		$json_string = isset( $_POST['dashsneak_service_account_json'] )
-			? wp_unslash( $_POST['dashsneak_service_account_json'] )
+			? sanitize_textarea_field( wp_unslash( $_POST['dashsneak_service_account_json'] ) )
 			: '';
 
 		if ( '' !== $json_string ) {
@@ -144,7 +145,7 @@ class Dashsneak_Settings {
 	 */
 	public function render_settings_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'dashsneak' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'dashsneak' ) );
 		}
 
 		$saved_json       = get_option( 'dashsneak_service_account_json', '' );
@@ -219,7 +220,8 @@ class Dashsneak_Settings {
 	 * @param array  $errors        Validation errors.
 	 */
 	private function render_page_html( $display_json, $saved_property, $saved_roles, $all_roles, $errors ) {
-		$saved = isset( $_GET['saved'] ) && '1' === $_GET['saved'];
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display flag, no data mutation.
+		$saved = isset( $_GET['saved'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['saved'] ) );
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Dashsneak Settings', 'dashsneak' ); ?></h1>

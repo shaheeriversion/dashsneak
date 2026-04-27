@@ -397,6 +397,10 @@
 	function exportCSV() {
 		var sections = [];
 
+		// Report_Header: date range metadata block (always first)
+		sections.push(escapeCsvField('Report Date Range') + ',' + escapeCsvField(activeDateRange.startDate + ' to ' + activeDateRange.endDate));
+		sections.push('');
+
 		function addSection(title, headers, dataRows) {
 			if (!dataRows || !dataRows.length) { return; }
 			sections.push([escapeCsvField(title)]);
@@ -450,7 +454,8 @@
 			);
 		}
 
-		if (!sections.length) { alert('No data available to export.'); return; }
+		// sections always has 2 header rows; only alert if no widget sections were added
+		if (sections.length <= 2) { alert('No data available to export.'); return; }
 
 		var csv      = sections.join('\n');
 		var filename = 'analytics-export-' + activeDateRange.startDate + '-' + activeDateRange.endDate + '.csv';
